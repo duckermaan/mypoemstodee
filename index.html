@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For My Love - Valentine's Day</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;700&family=Playfair+Display:ital,wght@0,400;1,400&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Playfair Display', serif;
+            background: linear-gradient(135deg, #1a0a2e 0%, #4a1a4e 50%, #8b1c3e 100%);
+            min-height: 100vh;
+            overflow-x: hidden;
+            color: #fff;
+        }
+        
+        /* Falling hearts */
+        .hearts-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+        
+        .heart {
+            position: absolute;
+            color: rgba(255, 182, 193, 0.6);
+            font-size: 20px;
+            animation: fall linear infinite;
+        }
+        
+        @keyframes fall {
+            to {
+                transform: translateY(100vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+        
+        /* Main container */
+        .container {
+            position: relative;
+            z-index: 10;
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+        
+        /* Header */
+        .main-title {
+            text-align: center;
+            font-family: 'Dancing Script', cursive;
+            font-size: 3.5em;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+            animation: glow 2s ease-in-out infinite alternate;
+        }
+        
+        @keyframes glow {
+            from { text-shadow: 2px 2px 4px rgba(0,0,0,0.3), 0 0 10px #ff69b4; }
+            to { text-shadow: 2px 2px 4px rgba(0,0,0,0.3), 0 0 30px #ff69b4, 0 0 40px #ff1493; }
+        }
+        
+        .subtitle {
+            text-align: center;
+            font-size: 1.2em;
+            margin-bottom: 40px;
+            opacity: 0.9;
+            font-style: italic;
+        }
+        
+        /* Poem cards */
+        .poem-card {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 40px;
+            margin-bottom: 30px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+            transform: translateY(50px);
+            opacity: 0;
+            animation: slideUp 1s ease forwards;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .poem-card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 70%);
+            opacity: 0;
+            transition: opacity 0.5s;
+        }
+        
+        .poem-card:hover::before {
+            opacity: 1;
+        }
+        
+        @keyframes slideUp {
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+        
+        .poem-card:nth-child(3) { animation-delay: 0.3s; }
+        .poem-card:nth-child(4) { animation-delay: 0.6s; }
+        .poem-card:nth-child(5) { animation-delay: 0.9s; }
+        
+        /* Poem headers */
+        .poem-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 20px;
+            border-bottom: 2px solid rgba(255, 255, 255, 0.3);
+            padding-bottom: 15px;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        
+        .poem-title {
+            font-family: 'Dancing Script', cursive;
+            font-size: 2em;
+            color: #ffb6c1;
+        }
+        
+        .poem-date {
+            font-size: 0.9em;
+            background: rgba(255, 182, 193, 0.3);
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-style: italic;
+        }
+        
+        /* Poem content */
+        .poem-content {
+            font-size: 1.3em;
+            line-height: 2;
+            text-align: center;
+            white-space: pre-line;
+        }
+        
+        .poem-content .highlight {
+            color: #ffb6c1;
+            font-weight: bold;
+        }
+        
+        /* Special highlight */
+        .special-14 {
+            background: linear-gradient(45deg, #ff6b6b, #ff8e8e);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-size: 1.1em;
+        }
+        
+        /* Navigation */
+        .nav-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin: 40px 0;
+            flex-wrap: wrap;
+        }
+        
+        .nav-btn {
+            background: rgba(255, 255, 255, 0.2);
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            color: white;
+            padding: 12px 25px;
+            border-radius: 30px;
+            cursor: pointer;
+            font-family: 'Dancing Script', cursive;
+            font-size: 1.2em;
+            transition: all 0.3s;
+            backdrop-filter: blur(5px);
+        }
+        
+        .nav-btn:hover, .nav-btn.active {
+            background: rgba(255, 182, 193, 0.4);
+            border-color: #ffb6c1;
+            transform: scale(1.05);
+        }
+        
+        /* Footer */
+        .footer {
+            text-align: center;
+            margin-top: 50px;
+            font-family: 'Dancing Script', cursive;
+            font-size: 1.5em;
+            opacity: 0.8;
+        }
+        
+        .signature {
+            font-size: 2em;
+            margin-top: 10px;
+        }
+        
+        /* Mobile responsive */
+        @media (max-width: 600px) {
+            .main-title { font-size: 2.5em; }
+            .poem-card { padding: 25px; }
+            .poem-content { font-size: 1.1em; }
+            .poem-title { font-size: 1.5em; }
+        }
+        
+        /* Sparkle effect */
+        .sparkle {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            background: white;
+            border-radius: 50%;
+            animation: sparkle 3s linear infinite;
+        }
+        
+        @keyframes sparkle {
+            0%, 100% { opacity: 0; transform: scale(0); }
+            50% { opacity: 1; transform: scale(1); }
+        }
+    </style>
+</head>
+<body>
+    <!-- Falling hearts -->
+    <div class="hearts-container" id="hearts"></div>
+    
+    <div class="container">
+        <h1 class="main-title">❤ For My Love ❤</h1>
+        <p class="subtitle">Every verse I write is a piece of my heart...</p>
+        
+        <!-- Navigation -->
+        <div class="nav-buttons">
+            <button class="nav-btn active" onclick="showPoem(1)">Valentine's Day</button>
+            <button class="nav-btn" onclick="showPoem(2)">Birthday</button>
+            <button class="nav-btn" onclick="showPoem(3)">First Poem</button>
+        </div>
+        
+        <!-- Poem 1: Valentine's Day (Newest) -->
+        <div class="poem-card" id="poem1">
+            <div class="poem-header">
+                <h2 class="poem-title">You Are My Everything</h2>
+                <span class="poem-date special-14">February 14, 2026 💕</span>
+            </div>
+            <div class="poem-content special-14">
+You are my everything
+You are the one who makes me, me
+You are my soul
+You became my life
+You became my lifeblood
+Every time I close my eyes
+The one I hope to see
+Every time I open my eyes
+The one I search for beside me
+The day I found you
+I was completed
+I have always loved you
+I love you now
+I will always love you
+My love, my woman, my heart
+I love you so much
+So glad you are mine
+So lucky to have met you
+I will love you for a lifetime
+            </div>
+        </div>
+        
+        <!-- Poem 2: Birthday -->
+        <div class="poem-card" id="poem2">
+            <div class="poem-header">
+                <h2 class="poem-title">Dee</h2>
+                <span class="poem-date">April 2nd - Your Birthday 🎂</span>
+            </div>
+            <div class="poem-content">
+To love you is to love the world
+When I open my eyes, I see you
+When I close them, I see you
+Every moment I dream of you
+With your hands you planted trees in my world
+Thanks to them I breathe
+You were always in my life
+Before you was a nightmare
+I was born with you
+I learned the meaning of living
+So glad you were born
+You became my world
+My love, I love you so much
+My beautiful white rose
+I love you so much
+            </div>
+        </div>
+        
+        <!-- Poem 3: First Poem (Oldest) -->
+        <div class="poem-card" id="poem3">
+            <div class="poem-header">
+                <h2 class="poem-title">Ah My Beauty</h2>
+                <span class="poem-date">My First Poem 💫</span>
+            </div>
+            <div class="poem-content">
+Ah my beauty
+My tongue was tied
+I couldn't say it
+You looked
+My heart skipped a beat
+You smiled
+I died
+Ah my angel
+My soul
+When you're not here
+Do I even exist?
+            </div>
+        </div>
+        
+        <div class="footer">
+            <p>I love you endlessly</p>
+            <p class="signature">💝</p>
+        </div>
+    </div>
+
+    <script>
+        // Create falling hearts
+        function createHearts() {
+            const container = document.getElementById('hearts');
+            const hearts = ['💗', '💖', '💕', '💓', '💝', '🌹'];
+            
+            setInterval(() => {
+                const heart = document.createElement('div');
+                heart.className = 'heart';
+                heart.innerHTML = hearts[Math.floor(Math.random() * hearts.length)];
+                heart.style.left = Math.random() * 100 + '%';
+                heart.style.animationDuration = (Math.random() * 3 + 3) + 's';
+                heart.style.fontSize = (Math.random() * 20 + 15) + 'px';
+                container.appendChild(heart);
+                
+                setTimeout(() => heart.remove(), 6000);
+            }, 300);
+        }
+        
+        // Sparkle effect
+        function createSparkles() {
+            const cards = document.querySelectorAll('.poem-card');
+            cards.forEach(card => {
+                for(let i = 0; i < 5; i++) {
+                    const sparkle = document.createElement('div');
+                    sparkle.className = 'sparkle';
+                    sparkle.style.left = Math.random() * 100 + '%';
+                    sparkle.style.top = Math.random() * 100 + '%';
+                    sparkle.style.animationDelay = Math.random() * 3 + 's';
+                    card.appendChild(sparkle);
+                }
+            });
+        }
+        
+        // Show/hide poems
+        function showPoem(index) {
+            const cards = document.querySelectorAll('.poem-card');
+            const buttons = document.querySelectorAll('.nav-btn');
+            
+            buttons.forEach((btn, i) => {
+                btn.classList.toggle('active', i === index - 1);
+            });
+            
+            cards.forEach((card, i) => {
+                if (i === index - 1) {
+                    card.style.display = 'block';
+                    setTimeout(() => {
+                        card.style.opacity = '1';
+                        card.style.transform = 'translateY(0)';
+                    }, 10);
+                } else {
+                    card.style.opacity = '0';
+                    card.style.transform = 'translateY(50px)';
+                    setTimeout(() => card.style.display = 'none', 300);
+                }
+            });
+        }
+        
+        // Initialize - show only first poem (Valentine's)
+        function init() {
+            const cards = document.querySelectorAll('.poem-card');
+            cards.forEach((card, i) => {
+                if (i === 0) {
+                    card.style.display = 'block';
+                    card.style.opacity = '1';
+                    card.style.transform = 'translateY(0)';
+                } else {
+                    card.style.display = 'none';
+                    card.style.opacity = '0';
+                }
+            });
+        }
+        
+        // Initialize effects
+        createHearts();
+        createSparkles();
+        init();
+        
+        // Page load animation
+        window.addEventListener('load', () => {
+            document.body.style.opacity = '0';
+            setTimeout(() => {
+                document.body.style.transition = 'opacity 1.5s';
+                document.body.style.opacity = '1';
+            }, 100);
+        });
+    </script>
+</body>
+</html>
